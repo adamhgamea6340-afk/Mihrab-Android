@@ -20,6 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -28,13 +29,18 @@ jobs:
           java-version: 21
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build web assets
         run: npm run build
 
-      - name: Add Android platform
-        run: npx cap add android
+      - name: Add Android platform if missing
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          else
+            echo "Android platform already exists."
+          fi
 
       - name: Sync Android
         run: npx cap sync android
@@ -63,7 +69,7 @@ jobs:
                   )
 
           manifest.write_text(content, encoding="utf-8")
-          print("Location and notification permissions added successfully")
+          print("Permissions added successfully")
           PY
 
       - name: Prepare Mihrab App Icon
@@ -74,6 +80,7 @@ jobs:
           import os
 
           img = Image.open("mihrab icon.jpg").convert("RGB")
+
           sizes = {
               "mdpi": 48,
               "hdpi": 72,
@@ -85,7 +92,12 @@ jobs:
           for density, size in sizes.items():
               folder = f"android/app/src/main/res/mipmap-{density}"
               os.makedirs(folder, exist_ok=True)
-              icon = img.resize((size, size), Image.Resampling.LANCZOS)
+
+              icon = img.resize(
+                  (size, size),
+                  Image.Resampling.LANCZOS
+              )
+
               icon.save(f"{folder}/ic_launcher.png")
               icon.save(f"{folder}/ic_launcher_round.png")
 
