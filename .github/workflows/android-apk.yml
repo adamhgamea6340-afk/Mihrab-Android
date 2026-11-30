@@ -39,6 +39,31 @@ jobs:
       - name: Sync Android
         run: npx cap sync android
 
+      - name: Add Android location permissions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text(encoding="utf-8")
+
+          permissions = [
+              '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
+              '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />'
+          ]
+
+          for permission in permissions:
+              if permission not in content:
+                  content = content.replace(
+                      "<application",
+                      permission + "\n    <application",
+                      1
+                  )
+
+          manifest.write_text(content, encoding="utf-8")
+          print("Location permissions added successfully")
+          PY
+
       - name: Prepare Mihrab App Icon
         run: |
           python3 -m pip install Pillow
