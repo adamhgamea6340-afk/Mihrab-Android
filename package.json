@@ -1,19 +1,25 @@
+
 {
   "name": "mihrab-app",
   "version": "1.2.0",
   "private": true,
   "description": "Mihrab prayer times Android app",
   "scripts": {
-    "build": "mkdir -p www/vendor && cp node_modules/adhan/lib/bundles/adhan.umd.min.js www/vendor/adhan.umd.min.js && esbuild scripts/geolocation-entry.js --bundle --format=iife --outfile=www/vendor/geolocation.js"
+    
+"build": "node -e \"const fs=require('fs');fs.mkdirSync('www/vendor',{recursive:true});fs.copyFileSync('node_modules/adhan/lib/bundles/adhan.umd.min.js','www/vendor/adhan.umd.min.js')\" && esbuild scripts/geolocation-entry.js --bundle --format=iife --outfile=www/vendor/geolocation.js && esbuild scripts/notifications-entry.js --bundle --format=iife --outfile=www/vendor/notifications.js"
   },
   "dependencies": {
-    "@capacitor/core": "^7.4.3",
     "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.4.3",
     "@capacitor/geolocation": "^7.1.0",
+    "@capacitor/local-notifications": "^7.0.7",
     "adhan": "4.4.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
     "esbuild": "^0.25.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
   }
 }

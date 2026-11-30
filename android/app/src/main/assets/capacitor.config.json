@@ -1,0 +1,13 @@
+{
+	"appId": "com.mihrab.app",
+	"appName": "محراب",
+	"webDir": "www",
+	"bundledWebRuntime": false,
+	"plugins": {
+		"Geolocation": {
+			"permissions": {
+				"location": "When in use"
+			}
+		}
+	}
+}
