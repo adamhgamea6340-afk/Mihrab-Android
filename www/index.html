@@ -1,47 +1,690 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c22">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c22">
 <title>مِحراب | مواقيت الصلاة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
 :root{--bg:#101c22;--surface:rgba(25,42,49,.67);--surface2:rgba(32,52,60,.57);--text:#f4f0e8;--muted:#a8b5b7;--accent:#c9a96e;--accent2:#72a995;--line:rgba(255,255,255,.12);--radius:23px;--shadow:0 18px 55px rgba(0,0,0,.28);--font:'Cairo',sans-serif;--fontSize:16px;--weight:600;--motion:1;--cardOpacity:1;--blur:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#243b42 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#1b332e 0,transparent 38%),var(--bg);background-attachment:fixed;color:var(--text);font-family:var(--font);font-size:var(--fontSize);font-weight:var(--weight);min-height:100vh;transition:background .4s,color .4s}body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1080px;margin:auto;padding:22px 20px 70px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,var(--accent),#8b7044);display:grid;place-items:center;color:#172127;font-size:24px;box-shadow:0 8px 25px #0004}.brand h1{font-size:22px;margin:0;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}.top-actions{display:flex;gap:9px}.icon-btn,.soft-btn{border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border-radius:15px;padding:10px 13px}.icon-btn{width:46px;height:46px;font-size:20px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}.panel{background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025)),var(--surface);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);box-shadow:var(--shadow);padding:25px;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));opacity:var(--cardOpacity);transition:transform .35s,border-radius .35s,background .35s,box-shadow .35s}.panel:hover{transform:translateY(calc(-3px * var(--motion)))}.date-line{color:var(--muted);font-size:13px}.clock{font-size:clamp(42px,7vw,72px);font-weight:700;line-height:1.2;letter-spacing:1px;margin:9px 0 3px;font-variant-numeric:tabular-nums}.date-ar{color:var(--muted);font-size:14px}.next-label{color:var(--accent);font-size:13px}.next-name{font-size:27px;font-weight:800;margin:4px 0}.countdown{font-size:clamp(29px,4vw,37px);font-weight:700;letter-spacing:2px;color:var(--accent);font-variant-numeric:tabular-nums}.next-note{font-size:12px;color:var(--muted);margin-top:4px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}.section-title h2{font-size:18px;margin:0}.section-title span{font-size:11px;color:var(--muted)}.prayers{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.prayer{padding:17px 8px;text-align:center;border:1px solid var(--line);background:var(--surface);border-radius:calc(var(--radius)*.72);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));transition:all .3s}.prayer.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 17%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 27%,transparent),0 8px 25px #0002;transform:translateY(-2px)}.pname{font-size:13px;color:var(--muted)}.ptime{font-size:17px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}.status-line{display:flex;gap:8px;align-items:center;margin-top:18px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}.demo-tag{font-size:10px;color:var(--muted);margin-top:12px;text-align:center}.drawer{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:20;display:none;justify-content:flex-start;backdrop-filter:blur(7px)}.drawer.open{display:flex}.sheet{width:min(580px,100%);height:100%;overflow:auto;background:rgba(13,25,30,.88);border-left:1px solid var(--line);padding:22px;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);animation:slideIn .35s ease both}@keyframes slideIn{from{transform:translateX(28px);opacity:.5}to{transform:translateX(0);opacity:1}}.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;position:sticky;top:-22px;background:rgba(13,25,30,.88);padding:10px 0;z-index:2;backdrop-filter:blur(20px)}.sheet-head h2{margin:0;font-size:21px}.close{border:1px solid var(--line);background:var(--surface);border-radius:12px;width:40px;height:40px;font-size:20px}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:12px;margin-bottom:10px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 13px;font-size:13px}.tab.active{background:var(--accent);color:#1c2528;border-color:var(--accent);font-weight:800}.group{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(12px)}.group h3{font-size:15px;margin:0 0 14px}.field{margin:13px 0}.field-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}.field-head output,.hint{color:var(--muted);font-size:11px}.select,.text-input{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);border-radius:12px;padding:11px 12px;outline:none}.select option{background:#172a31;color:#fff}.range{width:100%;accent-color:var(--accent)}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:35px;height:35px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);padding:0}.swatch.selected{outline:2px solid var(--text);outline-offset:3px}.segmented{display:flex;gap:7px;flex-wrap:wrap}.segmented button{border:1px solid var(--line);background:rgba(255,255,255,.07);padding:8px 11px;border-radius:10px;font-size:12px}.segmented button.selected{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;font-size:13px}.switch{appearance:none;width:43px;height:24px;border-radius:30px;background:#526168;position:relative;cursor:pointer;transition:.2s;flex-shrink:0}.switch:checked{background:var(--accent)}.switch:before{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:white;top:3px;right:3px;transition:.2s}.switch:checked:before{right:22px}.preview{border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);border-radius:16px;padding:14px;margin-top:12px}.preview-title{font-size:11px;color:var(--muted);margin-bottom:8px}.preview-card{background:rgba(255,255,255,.07);border-radius:var(--radius);padding:13px;backdrop-filter:blur(15px)}.preview-card strong{color:var(--accent);font-size:21px}.action-row{display:flex;gap:9px;margin-top:18px}.primary{background:var(--accent);color:#182329;border:0;border-radius:13px;padding:12px 16px;font-weight:800;flex:1}.secondary{background:transparent;border:1px solid var(--line);border-radius:13px;padding:12px 14px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--accent);color:#172127;padding:10px 16px;border-radius:12px;font-size:13px;z-index:50;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.menu-pop{position:fixed;top:78px;left:20px;z-index:19;display:none;width:220px;padding:9px;background:rgba(15,29,35,.92);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(22px);box-shadow:var(--shadow)}.menu-pop.open{display:block;animation:slideIn .2s ease}.menu-pop button,.menu-pop a{display:block;width:100%;text-align:right;padding:11px;border:0;border-radius:10px;background:transparent;color:var(--text);text-decoration:none;font-size:13px}.menu-pop button:hover,.menu-pop a:hover{background:#ffffff12}.location-btn{margin-top:10px;width:100%}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#243b42 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#1b332e 0,transparent 38%),var(--bg);background-attachment:fixed;color:var(--text);font-family:var(--font);font-size:var(--fontSize);font-weight:var(--weight);min-height:100vh;transition:background .4s,color .4s}
+body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+.app{max-width:1080px;margin:auto;padding:22px 20px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,var(--accent),#8b7044);display:grid;place-items:center;color:#172127;font-size:24px;box-shadow:0 8px 25px #0004}
+.brand h1{font-size:22px;margin:0;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.top-actions{display:flex;gap:9px}
+.icon-btn,.soft-btn{border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border-radius:15px;padding:10px 13px}
+.icon-btn{width:46px;height:46px;font-size:20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025)),var(--surface);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);box-shadow:var(--shadow);padding:25px;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));opacity:var(--cardOpacity);transition:transform .35s,border-radius .35s,background .35s,box-shadow .35s}
+.panel:hover{transform:translateY(calc(-3px * var(--motion)))}
+.date-line{color:var(--muted);font-size:13px}
+.clock{font-size:clamp(42px,7vw,72px);font-weight:700;line-height:1.2;letter-spacing:1px;margin:9px 0 3px;font-variant-numeric:tabular-nums}
+.date-ar{color:var(--muted);font-size:14px}
+.next-label{color:var(--accent);font-size:13px}
+.next-name{font-size:27px;font-weight:800;margin:4px 0}
+.countdown{font-size:clamp(29px,4vw,37px);font-weight:700;letter-spacing:2px;color:var(--accent);font-variant-numeric:tabular-nums}
+.next-note{font-size:12px;color:var(--muted);margin-top:4px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}
+.section-title h2{font-size:18px;margin:0}
+.section-title span{font-size:11px;color:var(--muted)}
+.prayers{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.prayer{padding:17px 8px;text-align:center;border:1px solid var(--line);background:var(--surface);border-radius:calc(var(--radius)*.72);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));transition:all .3s}
+.prayer.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 17%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 27%,transparent),0 8px 25px #0002;transform:translateY(-2px)}
+.pname{font-size:13px;color:var(--muted)}
+.ptime{font-size:17px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.status-line{display:flex;gap:8px;align-items:center;margin-top:18px;color:var(--muted);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+.demo-tag{font-size:10px;color:var(--muted);margin-top:12px;text-align:center}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:20;display:none;justify-content:flex-start;backdrop-filter:blur(7px)}
+.drawer.open{display:flex}
+.sheet{width:min(580px,100%);height:100%;overflow:auto;background:rgba(13,25,30,.88);border-left:1px solid var(--line);padding:22px;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);animation:slideIn .35s ease both}
+@keyframes slideIn{from{transform:translateX(28px);opacity:.5}to{transform:translateX(0);opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;position:sticky;top:-22px;background:rgba(13,25,30,.88);padding:10px 0;z-index:2;backdrop-filter:blur(20px)}
+.sheet-head h2{margin:0;font-size:21px}
+.close{border:1px solid var(--line);background:var(--surface);border-radius:12px;width:40px;height:40px;font-size:20px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:12px;margin-bottom:10px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 13px;font-size:13px}
+.tab.active{background:var(--accent);color:#1c2528;border-color:var(--accent);font-weight:800}
+.group{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(12px)}
+.group h3{font-size:15px;margin:0 0 14px}
+.field{margin:13px 0}
+.field-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.field-head output,.hint{color:var(--muted);font-size:11px}
+.select,.text-input{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);border-radius:12px;padding:11px 12px;outline:none}
+.select option{background:#172a31;color:#fff}
+.range{width:100%;accent-color:var(--accent)}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.swatch{width:35px;height:35px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);padding:0}
+.swatch.selected{outline:2px solid var(--text);outline-offset:3px}
+.segmented{display:flex;gap:7px;flex-wrap:wrap}
+.segmented button{border:1px solid var(--line);background:rgba(255,255,255,.07);padding:8px 11px;border-radius:10px;font-size:12px}
+.segmented button.selected{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;font-size:13px}
+.switch{appearance:none;width:43px;height:24px;border-radius:30px;background:#526168;position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
+.switch:checked{background:var(--accent)}
+.switch:before{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:white;top:3px;right:3px;transition:.2s}
+.switch:checked:before{right:22px}
+.preview{border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);border-radius:16px;padding:14px;margin-top:12px}
+.preview-title{font-size:11px;color:var(--muted);margin-bottom:8px}
+.preview-card{background:rgba(255,255,255,.07);border-radius:var(--radius);padding:13px;backdrop-filter:blur(15px)}
+.preview-card strong{color:var(--accent);font-size:21px}
+.action-row{display:flex;gap:9px;margin-top:18px}
+.primary{background:var(--accent);color:#182329;border:0;border-radius:13px;padding:12px 16px;font-weight:800;flex:1}
+.secondary{background:transparent;border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--accent);color:#172127;padding:10px 16px;border-radius:12px;font-size:13px;z-index:50;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+.menu-pop{position:fixed;top:78px;left:20px;z-index:19;display:none;width:220px;padding:9px;background:rgba(15,29,35,.92);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(22px);box-shadow:var(--shadow)}
+.menu-pop.open{display:block;animation:slideIn .2s ease}
+.menu-pop button,.menu-pop a{display:block;width:100%;text-align:right;padding:11px;border:0;border-radius:10px;background:transparent;color:var(--text);text-decoration:none;font-size:13px}
+.menu-pop button:hover,.menu-pop a:hover{background:#ffffff12}
+.location-btn{margin-top:10px;width:100%}
 @media(max-width:700px){.app{padding:16px 13px 45px}.hero{grid-template-columns:1fr}.panel{padding:20px}.prayers{grid-template-columns:repeat(3,1fr);gap:8px}.prayer{padding:14px 5px}.clock{font-size:58px}.sheet{padding:17px}.sheet-head{top:-17px}.menu-pop{left:13px;top:70px}}
 </style>
-</head><body>
-<div class="app"><header class="topbar"><div class="brand"><div class="logo">۞</div><div><h1>مِحراب</h1><small>رفيقك إلى الصلاة</small></div></div><div class="top-actions"><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button></div></header>
-<main><div class="hero"><section class="panel" id="clockPanel"><div class="date-line" id="weekday">اليوم</div><div class="clock" id="clock">--:--:--</div><div class="date-ar" id="date">جارٍ تحميل التاريخ...</div></section><section class="panel" id="nextPanel"><div class="next-label">الصلاة القادمة</div><div class="next-name" id="nextName">--</div><div class="countdown" id="countdown">--:--:--</div><div class="next-note">الوقت المتبقي للصلاة القادمة</div></section></div>
-<div class="section-title"><h2>مواقيت الصلاة</h2><span id="locationLabel">بانتظار تحديد الموقع</span></div><div class="prayers" id="prayers"><div class="prayer"><div class="pname">الفجر</div><div class="ptime">--:--</div></div><div class="prayer"><div class="pname">الشروق</div><div class="ptime">--:--</div></div><div class="prayer"><div class="pname">الظهر</div><div class="ptime">--:--</div></div><div class="prayer"><div class="pname">العصر</div><div class="ptime">--:--</div></div><div class="prayer"><div class="pname">المغرب</div><div class="ptime">--:--</div></div><div class="prayer"><div class="pname">العشاء</div><div class="ptime">--:--</div></div></div><div class="status-line"><span class="dot"></span><span id="statusText">يتم تجهيز حساب مواقيت الصلاة محليًا…</span></div><div class="demo-tag" id="methodNote">الحساب الفلكي يتم على الجهاز باستخدام مكتبة Adhan</div></main></div>
-<div class="menu-pop" id="menuPop"><button id="openSettings">⚙️ الإعدادات والتخصيص</button><button id="locateMenu">📍 تحديث موقعي</button><button id="aboutBtn">ⓘ عن محراب</button><a href="https://github.com/adamhgamea6340-afk/Mihrab-App" target="_blank" rel="noopener">⌘ GitHub</a></div>
-<div class="drawer" id="drawer"><div class="sheet"><div class="sheet-head"><h2>الإعدادات والتخصيص</h2><button class="close" id="closeBtn">×</button></div>
-<div class="tabs"><button class="tab active" data-tab="prayer">المواقيت والموقع</button><button class="tab" data-tab="appearance">المظهر</button><button class="tab" data-tab="fonts">الخطوط</button><button class="tab" data-tab="motion">الحركة</button><button class="tab" data-tab="layout">الشاشة</button></div>
-<section id="tab-prayer"><div class="group"><h3>الموقع الجغرافي</h3><div class="hint" id="gpsHint">استخدم GPS لتحديد موقعك وحساب المواقيت محليًا دون مفتاح API.</div><button class="primary location-btn" id="gpsBtn">📍 تحديد موقعي عبر GPS</button><div class="field"><div class="field-head"><span>خط العرض</span></div><input class="text-input" id="latInput" inputmode="decimal" placeholder="مثال: 26.2285"></div><div class="field"><div class="field-head"><span>خط الطول</span></div><input class="text-input" id="lonInput" inputmode="decimal" placeholder="مثال: 50.5860"></div><button class="secondary" id="manualLocation">استخدام الإحداثيات دي</button></div>
-<div class="group"><h3>طريقة حساب الصلاة</h3><div class="field"><div class="field-head"><span>طريقة الحساب</span></div><select class="select" id="calcMethod"><option value="bahrain">إعداد البحرين المبدئي (18° / 18°)</option><option value="mwl">رابطة العالم الإسلامي</option><option value="egypt">الهيئة المصرية العامة للمساحة</option><option value="umm">أم القرى</option><option value="karachi">كراتشي</option><option value="isna">ISNA</option><option value="singapore">سنغافورة</option><option value="turkey">تركيا</option></select></div><div class="field"><div class="field-head"><span>حساب العصر</span></div><select class="select" id="madhab"><option value="shafi">شافعي / مالكي / حنبلي</option><option value="hanafi">حنفي</option></select></div><p class="hint">ملاحظة: إعداد البحرين هنا إعداد فلكي تقريبي عبر Adhan وليس نسخة مطابقة لروزنامة الزبارة الرسمية؛ مطابقة الروزنامة تحتاج بياناتها/معادلاتها الرسمية.</p></div>
-<div class="group"><h3>التنبيه الصوتي</h3><div class="toggle-row"><span>تفعيل صوت التنبيه داخل المعاينة</span><input class="switch" type="checkbox" id="soundOn" checked></div><div class="field"><div class="field-head"><span>مستوى الصوت</span><output id="volumeOut">35%</output></div><input class="range" id="volume" type="range" min="0" max="100" value="35"></div><button class="secondary" id="testSound">▶ تجربة النغمة الهادئة</button><p class="hint">الصوت هنا للتجربة أثناء فتح الصفحة فقط. تنبيهات Android في الخلفية تحتاج دمج إشعارات محلية داخل نسخة APK.</p></div></section>
-<section id="tab-appearance" class="hidden"><div class="group"><h3>ألوان الواجهة</h3><div class="field"><div class="field-head"><span>الثيم الجاهز</span></div><div class="segmented" id="themes"><button data-theme="dark" class="selected">ليلي</button><button data-theme="midnight">منتصف الليل</button><button data-theme="emerald">زمردي</button><button data-theme="sand">رملي</button><button data-theme="light">فاتح</button></div></div><div class="field"><div class="field-head"><span>لون التمييز</span></div><div class="swatches" id="colors"><button class="swatch selected" data-color="#c9a96e" style="background:#c9a96e"></button><button class="swatch" data-color="#72a995" style="background:#72a995"></button><button class="swatch" data-color="#8ca8d8" style="background:#8ca8d8"></button><button class="swatch" data-color="#c58da9" style="background:#c58da9"></button><button class="swatch" data-color="#d18b68" style="background:#d18b68"></button></div></div><div class="field"><div class="field-head"><span>لون مخصص</span></div><input class="text-input" type="color" id="customAccent" value="#c9a96e" style="height:45px;padding:5px"></div><div class="field"><div class="field-head"><span>شفافية البطاقات</span><output id="opacityOut">78%</output></div><input class="range" id="opacity" type="range" min="35" max="100" value="78"></div><div class="field"><div class="field-head"><span>قوة تأثير الزجاج Blur</span><output id="blurOut">22px</output></div><input class="range" id="blur" type="range" min="0" max="32" value="22"></div><div class="field"><div class="field-head"><span>استدارة الزوايا</span><output id="radiusOut">23px</output></div><input class="range" id="radius" type="range" min="8" max="34" value="23"></div><div class="toggle-row"><span>الظلال الناعمة</span><input class="switch" type="checkbox" id="shadows" checked></div></div></section>
-<section id="tab-fonts" class="hidden"><div class="group"><h3>الخطوط والكتابة</h3><div class="field"><div class="field-head"><span>نوع الخط</span></div><select class="select" id="fontFamily"><option value="'Cairo',sans-serif">Cairo — كايرو</option><option value="'Tajawal',sans-serif">Tajawal — تجوال</option><option value="'IBM Plex Sans Arabic',sans-serif">IBM Plex Sans Arabic</option><option value="'Amiri',serif">Amiri — أميري</option><option value="Tahoma,sans-serif">Tahoma</option><option value="Arial,sans-serif">Arial</option></select></div><div class="field"><div class="field-head"><span>حجم الخط العام</span><output id="fontSizeOut">16px</output></div><input class="range" id="fontSize" type="range" min="13" max="21" value="16"></div><div class="field"><div class="field-head"><span>سُمك الخط</span></div><div class="segmented" id="fontWeight"><button data-weight="400">عادي</button><button data-weight="500">متوسط</button><button data-weight="600" class="selected">شبه عريض</button><button data-weight="700">عريض</button><button data-weight="800">ثقيل</button></div></div><div class="preview"><div class="preview-title">معاينة الخط المباشرة</div><div class="preview-card"><strong>مواقيت الصلاة</strong><div>الصلاة القادمة: المغرب</div><small style="color:var(--muted)">اللهم اجعل الصلاة راحةً لقلوبنا</small></div></div></div></section>
-<section id="tab-motion" class="hidden"><div class="group"><h3>الحركة والانتقالات</h3><div class="toggle-row"><span>تفعيل الأنيميشن</span><input class="switch" type="checkbox" id="motionOn" checked></div><div class="field"><div class="field-head"><span>قوة الحركة</span><output id="motionOut">متوسطة</output></div><input class="range" id="motionLevel" type="range" min="0" max="3" value="1"></div><div class="toggle-row"><span>تأثير ظهور البطاقات</span><input class="switch" type="checkbox" id="cardMotion" checked></div><div class="toggle-row"><span>تأثير الضغط على الأزرار</span><input class="switch" type="checkbox" id="buttonMotion" checked></div><div class="toggle-row"><span>ساعة بنبض خفيف</span><input class="switch" type="checkbox" id="clockPulse"></div><p class="hint">يمكن إيقاف كل الحركات لتوفير البطارية وتقليل المؤثرات.</p></div></section>
-<section id="tab-layout" class="hidden"><div class="group"><h3>تخصيص الشاشة الرئيسية</h3><div class="toggle-row"><span>إظهار التاريخ الهجري</span><input class="switch" type="checkbox" id="showHijri" checked></div><div class="toggle-row"><span>إظهار الثواني في الساعة</span><input class="switch" type="checkbox" id="showSeconds" checked></div><div class="toggle-row"><span>إظهار الصلاة القادمة</span><input class="switch" type="checkbox" id="showNext" checked></div><div class="toggle-row"><span>إظهار جدول الصلوات</span><input class="switch" type="checkbox" id="showPrayers" checked></div><div class="field"><div class="field-head"><span>شكل الساعة</span></div><div class="segmented" id="clockStyle"><button data-style="digital" class="selected">رقمية</button><button data-style="compact">مضغوطة</button></div></div></div><div class="group"><h3>إعدادات إضافية</h3><div class="toggle-row"><span>حفظ اختياراتي تلقائيًا</span><input class="switch" type="checkbox" id="autoSave" checked></div><p class="hint">يتم حفظ المظهر والموقع محليًا على نفس الجهاز والمتصفح.</p></div></section>
-<div class="action-row"><button class="primary" id="doneBtn">تم، تطبيق التغييرات</button><button class="secondary" id="resetBtn">إعادة ضبط</button></div></div></div><div class="toast" id="toast">تم حفظ التخصيص</div>
-<div class="drawer" id="aboutDrawer"><div class="sheet"><div class="sheet-head"><h2>عن محراب</h2><button class="close" id="aboutClose">×</button></div><div class="group"><h3>مِحراب</h3><p>رفيقك إلى الصلاة — مواقيت الصلاة تُحسب محليًا على جهازك باستخدام مكتبة Adhan مفتوحة المصدر من Batoul Apps.</p><p class="hint">النسخة دي معاينة HTML. حساب البحرين المبدئي لا يساوي اعتماد روزنامة الزبارة الرسمية.</p><a href="https://github.com/adamhgamea6340-afk/Mihrab-App" target="_blank" rel="noopener">مستودع المشروع على GitHub</a></div></div></div>
+</head>
+<body>
+
+<div class="app">
+<header class="topbar">
+<div class="brand">
+<div class="logo">۞</div>
+<div><h1>مِحراب</h1><small>رفيقك إلى الصلاة</small></div>
+</div>
+<div class="top-actions">
+<button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<section class="panel" id="clockPanel">
+<div class="date-line" id="weekday">اليوم</div>
+<div class="clock" id="clock">--:--:--</div>
+<div class="date-ar" id="date">جارٍ تحميل التاريخ...</div>
+</section>
+<section class="panel" id="nextPanel">
+<div class="next-label">الصلاة القادمة</div>
+<div class="next-name" id="nextName">--</div>
+<div class="countdown" id="countdown">--:--:--</div>
+<div class="next-note">الوقت المتبقي للصلاة القادمة</div>
+</section>
+</div>
+
+<div class="section-title"><h2>مواقيت الصلاة</h2><span id="locationLabel">بانتظار تحديد الموقع</span></div>
+
+<div class="prayers" id="prayers">
+<div class="prayer"><div class="pname">الفجر</div><div class="ptime">--:--</div></div>
+<div class="prayer"><div class="pname">الشروق</div><div class="ptime">--:--</div></div>
+<div class="prayer"><div class="pname">الظهر</div><div class="ptime">--:--</div></div>
+<div class="prayer"><div class="pname">العصر</div><div class="ptime">--:--</div></div>
+<div class="prayer"><div class="pname">المغرب</div><div class="ptime">--:--</div></div>
+<div class="prayer"><div class="pname">العشاء</div><div class="ptime">--:--</div></div>
+</div>
+
+<div class="status-line"><span class="dot"></span><span id="statusText">يتم تجهيز حساب مواقيت الصلاة محليًا…</span></div>
+<div class="demo-tag" id="methodNote">الحساب الفلكي يتم على الجهاز باستخدام مكتبة Adhan</div>
+</main>
+</div>
+
+<div class="menu-pop" id="menuPop">
+<button id="openSettings">⚙️ الإعدادات والتخصيص</button>
+<button id="locateMenu">📍 تحديث موقعي</button>
+<button id="aboutBtn">ⓘ عن محراب</button>
+<a href="https://github.com/adamhgamea6340-afk/Mihrab-Android" target="_blank" rel="noopener">⌘ GitHub</a>
+</div>
+
+<div class="drawer" id="drawer">
+<div class="sheet">
+<div class="sheet-head"><h2>الإعدادات والتخصيص</h2><button class="close" id="closeBtn">×</button></div>
+
+<div class="tabs">
+<button class="tab active" data-tab="prayer">المواقيت والموقع</button>
+<button class="tab" data-tab="appearance">المظهر</button>
+<button class="tab" data-tab="fonts">الخطوط</button>
+<button class="tab" data-tab="motion">الحركة</button>
+<button class="tab" data-tab="layout">الشاشة</button>
+</div>
+
+<section id="tab-prayer">
+<div class="group">
+<h3>الموقع الجغرافي</h3>
+<div class="hint" id="gpsHint">استخدم GPS لتحديد موقعك وحساب المواقيت محليًا دون مفتاح API.</div>
+<button class="primary location-btn" id="gpsBtn">📍 تحديد موقعي عبر GPS</button>
+<div class="field"><div class="field-head"><span>خط العرض</span></div><input class="text-input" id="latInput" inputmode="decimal" placeholder="مثال: 26.2285"></div>
+<div class="field"><div class="field-head"><span>خط الطول</span></div><input class="text-input" id="lonInput" inputmode="decimal" placeholder="مثال: 50.5860"></div>
+<button class="secondary" id="manualLocation">استخدام الإحداثيات دي</button>
+</div>
+
+<div class="group">
+<h3>طريقة حساب الصلاة</h3>
+<div class="field">
+<div class="field-head"><span>طريقة الحساب</span></div>
+<select class="select" id="calcMethod">
+<option value="bahrain">إعداد البحرين المبدئي (18° / 18°)</option>
+<option value="mwl">رابطة العالم الإسلامي</option>
+<option value="egypt">الهيئة المصرية العامة للمساحة</option>
+<option value="umm">أم القرى</option>
+<option value="karachi">كراتشي</option>
+<option value="isna">ISNA</option>
+<option value="singapore">سنغافورة</option>
+<option value="turkey">تركيا</option>
+</select>
+</div>
+<div class="field">
+<div class="field-head"><span>حساب العصر</span></div>
+<select class="select" id="madhab">
+<option value="shafi">شافعي / مالكي / حنبلي</option>
+<option value="hanafi">حنفي</option>
+</select>
+</div>
+<p class="hint">ملاحظة: إعداد البحرين هنا إعداد فلكي تقريبي عبر Adhan وليس نسخة مطابقة لروزنامة الزبارة الرسمية؛ مطابقة الروزنامة تحتاج بياناتها/معادلاتها الرسمية.</p>
+</div>
+
+<div class="group">
+<h3>التنبيه الصوتي</h3>
+<div class="toggle-row"><span>تفعيل صوت التنبيه داخل المعاينة</span><input class="switch" type="checkbox" id="soundOn" checked></div>
+<div class="field">
+<div class="field-head"><span>مستوى الصوت</span><output id="volumeOut">35%</output></div>
+<input class="range" id="volume" type="range" min="0" max="100" value="35">
+</div>
+<button class="secondary" id="testSound">▶ تجربة النغمة الهادئة</button>
+<p class="hint">الصوت هنا للتجربة أثناء فتح الصفحة فقط. تنبيهات Android في الخلفية تحتاج دمج إشعارات محلية داخل نسخة APK.</p>
+</div>
+</section>
+
+<section id="tab-appearance" class="hidden">
+<div class="group">
+<h3>ألوان الواجهة</h3>
+<div class="field">
+<div class="field-head"><span>الثيم الجاهز</span></div>
+<div class="segmented" id="themes">
+<button data-theme="dark" class="selected">ليلي</button>
+<button data-theme="midnight">منتصف الليل</button>
+<button data-theme="emerald">زمردي</button>
+<button data-theme="sand">رملي</button>
+<button data-theme="light">فاتح</button>
+</div>
+</div>
+<div class="field">
+<div class="field-head"><span>لون التمييز</span></div>
+<div class="swatches" id="colors">
+<button class="swatch selected" data-color="#c9a96e" style="background:#c9a96e"></button>
+<button class="swatch" data-color="#72a995" style="background:#72a995"></button>
+<button class="swatch" data-color="#8ca8d8" style="background:#8ca8d8"></button>
+<button class="swatch" data-color="#c58da9" style="background:#c58da9"></button>
+<button class="swatch" data-color="#d18b68" style="background:#d18b68"></button>
+</div>
+</div>
+<div class="field"><div class="field-head"><span>لون مخصص</span></div><input class="text-input" type="color" id="customAccent" value="#c9a96e" style="height:45px;padding:5px"></div>
+<div class="field"><div class="field-head"><span>شفافية البطاقات</span><output id="opacityOut">78%</output></div><input class="range" id="opacity" type="range" min="35" max="100" value="78"></div>
+<div class="field"><div class="field-head"><span>قوة تأثير الزجاج Blur</span><output id="blurOut">22px</output></div><input class="range" id="blur" type="range" min="0" max="32" value="22"></div>
+<div class="field"><div class="field-head"><span>استدارة الزوايا</span><output id="radiusOut">23px</output></div><input class="range" id="radius" type="range" min="8" max="34" value="23"></div>
+<div class="toggle-row"><span>الظلال الناعمة</span><input class="switch" type="checkbox" id="shadows" checked></div>
+</div>
+</section>
+
+<section id="tab-fonts" class="hidden">
+<div class="group">
+<h3>الخطوط والكتابة</h3>
+<div class="field">
+<div class="field-head"><span>نوع الخط</span></div>
+<select class="select" id="fontFamily">
+<option value="'Cairo',sans-serif">Cairo — كايرو</option>
+<option value="'Tajawal',sans-serif">Tajawal — تجوال</option>
+<option value="'IBM Plex Sans Arabic',sans-serif">IBM Plex Sans Arabic</option>
+<option value="'Amiri',serif">Amiri — أميري</option>
+<option value="Tahoma,sans-serif">Tahoma</option>
+<option value="Arial,sans-serif">Arial</option>
+</select>
+</div>
+<div class="field"><div class="field-head"><span>حجم الخط العام</span><output id="fontSizeOut">16px</output></div><input class="range" id="fontSize" type="range" min="13" max="21" value="16"></div>
+<div class="field">
+<div class="field-head"><span>سُمك الخط</span></div>
+<div class="segmented" id="fontWeight">
+<button data-weight="400">عادي</button>
+<button data-weight="500">متوسط</button>
+<button data-weight="600" class="selected">شبه عريض</button>
+<button data-weight="700">عريض</button>
+<button data-weight="800">ثقيل</button>
+</div>
+</div>
+<div class="preview">
+<div class="preview-title">معاينة الخط المباشرة</div>
+<div class="preview-card">
+<strong>مواقيت الصلاة</strong>
+<div>الصلاة القادمة: المغرب</div>
+<small style="color:var(--muted)">اللهم اجعل الصلاة راحةً لقلوبنا</small>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tab-motion" class="hidden">
+<div class="group">
+<h3>الحركة والانتقالات</h3>
+<div class="toggle-row"><span>تفعيل الأنيميشن</span><input class="switch" type="checkbox" id="motionOn" checked></div>
+<div class="field"><div class="field-head"><span>قوة الحركة</span><output id="motionOut">متوسطة</output></div><input class="range" id="motionLevel" type="range" min="0" max="3" value="1"></div>
+<div class="toggle-row"><span>تأثير ظهور البطاقات</span><input class="switch" type="checkbox" id="cardMotion" checked></div>
+<div class="toggle-row"><span>تأثير الضغط على الأزرار</span><input class="switch" type="checkbox" id="buttonMotion" checked></div>
+<div class="toggle-row"><span>ساعة بنبض خفيف</span><input class="switch" type="checkbox" id="clockPulse"></div>
+<p class="hint">يمكن إيقاف كل الحركات لتوفير البطارية وتقليل المؤثرات.</p>
+</div>
+</section>
+
+<section id="tab-layout" class="hidden">
+<div class="group">
+<h3>تخصيص الشاشة الرئيسية</h3>
+<div class="toggle-row"><span>إظهار التاريخ الهجري</span><input class="switch" type="checkbox" id="showHijri" checked></div>
+<div class="toggle-row"><span>إظهار الثواني في الساعة</span><input class="switch" type="checkbox" id="showSeconds" checked></div>
+<div class="toggle-row"><span>إظهار الصلاة القادمة</span><input class="switch" type="checkbox" id="showNext" checked></div>
+<div class="toggle-row"><span>إظهار جدول الصلوات</span><input class="switch" type="checkbox" id="showPrayers" checked></div>
+<div class="field">
+<div class="field-head"><span>شكل الساعة</span></div>
+<div class="segmented" id="clockStyle">
+<button data-style="digital" class="selected">رقمية</button>
+<button data-style="compact">مضغوطة</button>
+</div>
+</div>
+</div>
+<div class="group">
+<h3>إعدادات إضافية</h3>
+<div class="toggle-row"><span>حفظ اختياراتي تلقائيًا</span><input class="switch" type="checkbox" id="autoSave" checked></div>
+<p class="hint">يتم حفظ المظهر والموقع محليًا على نفس الجهاز والمتصفح.</p>
+</div>
+</section>
+
+<div class="action-row">
+<button class="primary" id="doneBtn">تم، تطبيق التغييرات</button>
+<button class="secondary" id="resetBtn">إعادة ضبط</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast">تم حفظ التخصيص</div>
+
+<div class="drawer" id="aboutDrawer">
+<div class="sheet">
+<div class="sheet-head"><h2>عن محراب</h2><button class="close" id="aboutClose">×</button></div>
+<div class="group">
+<h3>مِحراب</h3>
+<p>رفيقك إلى الصلاة — مواقيت الصلاة تُحسب محليًا على جهازك باستخدام مكتبة Adhan مفتوحة المصدر من Batoul Apps.</p>
+<p class="hint">النسخة دي معاينة HTML. حساب البحرين المبدئي لا يساوي اعتماد روزنامة الزبارة الرسمية.</p>
+<a href="https://github.com/adamhgamea6340-afk/Mihrab-Android" target="_blank" rel="noopener">مستودع المشروع على GitHub</a>
+</div>
+</div>
+</div>
+
 <script src="./vendor/adhan.umd.min.js"></script>
+<script src="./vendor/geolocation.js"></script>
+
 <script>
-const $=id=>document.getElementById(id),root=document.documentElement;const defaults={theme:'dark',accent:'#c9a96e',opacity:78,blur:22,radius:23,shadows:true,fontFamily:"'Cairo',sans-serif",fontSize:16,fontWeight:600,motionOn:true,motionLevel:1,cardMotion:true,buttonMotion:true,clockPulse:false,showHijri:true,showSeconds:true,showNext:true,showPrayers:true,clockStyle:'digital',autoSave:true,calcMethod:'bahrain',madhab:'shafi',soundOn:true,volume:35};let cfg={...defaults},coords=null,prayerDates=null;
-const themes={dark:{bg:'#101c22',surface:'rgba(25,42,49,.67)',surface2:'rgba(32,52,60,.57)',text:'#f4f0e8',muted:'#a8b5b7'},midnight:{bg:'#090e19',surface:'rgba(20,29,45,.7)',surface2:'rgba(28,41,64,.6)',text:'#f0f3fb',muted:'#a4afc4'},emerald:{bg:'#0d1c19',surface:'rgba(23,43,37,.7)',surface2:'rgba(32,58,49,.6)',text:'#eef5ed',muted:'#a5b9aa'},sand:{bg:'#28231c',surface:'rgba(57,49,38,.74)',surface2:'rgba(73,64,49,.62)',text:'#f5ead8',muted:'#c4b69f'},light:{bg:'#edf0ed',surface:'rgba(255,255,255,.78)',surface2:'rgba(226,232,227,.7)',text:'#1b2924',muted:'#68766e'}};
-function apply(){const t=themes[cfg.theme]||themes.dark;Object.entries(t).forEach(([k,v])=>root.style.setProperty('--'+k,v));root.style.setProperty('--accent',cfg.accent);root.style.setProperty('--radius',cfg.radius+'px');root.style.setProperty('--font',cfg.fontFamily);root.style.setProperty('--fontSize',cfg.fontSize+'px');root.style.setProperty('--weight',cfg.fontWeight);root.style.setProperty('--cardOpacity',cfg.opacity/100);root.style.setProperty('--blur',cfg.blur+'px');root.style.setProperty('--shadow',cfg.shadows?'0 18px 55px rgba(0,0,0,.28)':'none');root.style.setProperty('--motion',cfg.motionLevel);document.body.classList.toggle('no-motion',!cfg.motionOn||cfg.motionLevel===0);$('nextPanel').classList.toggle('hidden',!cfg.showNext);$('prayers').classList.toggle('hidden',!cfg.showPrayers);$('clock').style.fontSize=cfg.clockStyle==='compact'?'clamp(34px,5vw,56px)':'';$('clock').style.animation=cfg.clockPulse&&cfg.motionOn?'pulse 3s ease-in-out infinite':'none';$('clock').style.fontVariantNumeric=cfg.showSeconds?'tabular-nums':'normal';}
-function save(){if(cfg.autoSave){localStorage.setItem('mihrab-customization',JSON.stringify(cfg));showToast('تم حفظ التخصيص على جهازك')}}function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
-function syncControls(){const map={opacity:'opacity',blur:'blur',radius:'radius',fontSize:'fontSize',motionLevel:'motionLevel',fontFamily:'fontFamily',customAccent:'accent',calcMethod:'calcMethod',madhab:'madhab',volume:'volume'};Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=cfg[k]});['shadows','motionOn','cardMotion','buttonMotion','clockPulse','showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'].forEach(k=>$(k).checked=cfg[k]);$('opacityOut').textContent=cfg.opacity+'%';$('blurOut').textContent=cfg.blur+'px';$('radiusOut').textContent=cfg.radius+'px';$('fontSizeOut').textContent=cfg.fontSize+'px';$('motionOut').textContent=['إيقاف','خفيفة','متوسطة','قوية'][cfg.motionLevel];$('volumeOut').textContent=cfg.volume+'%';document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===cfg.theme));document.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('selected',b.dataset.color.toLowerCase()===cfg.accent.toLowerCase()));document.querySelectorAll('[data-weight]').forEach(b=>b.classList.toggle('selected',+b.dataset.weight===cfg.fontWeight));document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('selected',b.dataset.style===cfg.clockStyle));}
-function update(k,v){cfg[k]=v;apply();syncControls();save()}function load(){try{const x=JSON.parse(localStorage.getItem('mihrab-customization'));if(x)cfg={...defaults,...x};const p=JSON.parse(localStorage.getItem('mihrab-location'));if(p){coords=p;$('latInput').value=p.lat;$('lonInput').value=p.lon}}catch(e){}apply();syncControls()}
-$('menuBtn').onclick=()=>$('menuPop').classList.toggle('open');$('openSettings').onclick=()=>{$('menuPop').classList.remove('open');$('drawer').classList.add('open')};$('closeBtn').onclick=()=>$('drawer').classList.remove('open');$('doneBtn').onclick=()=>{$('drawer').classList.remove('open');save()};$('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').classList.remove('open')};$('aboutBtn').onclick=()=>{$('menuPop').classList.remove('open');$('aboutDrawer').classList.add('open')};$('aboutClose').onclick=()=>$('aboutDrawer').classList.remove('open');$('locateMenu').onclick=()=>{$('menuPop').classList.remove('open');requestGPS()};$('aboutDrawer').onclick=e=>{if(e.target===$('aboutDrawer'))$('aboutDrawer').classList.remove('open')};document.addEventListener('click',e=>{if(!$('menuPop').contains(e.target)&&e.target!==$('menuBtn'))$('menuPop').classList.remove('open')});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab))});document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>update('theme',b.dataset.theme));document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>update('accent',b.dataset.color));$('customAccent').oninput=e=>update('accent',e.target.value);[['opacity','opacity'],['blur','blur'],['radius','radius'],['fontSize','fontSize'],['motionLevel','motionLevel'],['volume','volume']].forEach(([id,k])=>$(id).oninput=e=>update(k,+e.target.value));$('fontFamily').onchange=e=>update('fontFamily',e.target.value);$('calcMethod').onchange=e=>{update('calcMethod',e.target.value);if(coords)calculate()};$('madhab').onchange=e=>{update('madhab',e.target.value);if(coords)calculate()};document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>update('fontWeight',+b.dataset.weight));document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>update('clockStyle',b.dataset.style));['shadows','motionOn','cardMotion','buttonMotion','clockPulse','showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'].forEach(k=>$(k).onchange=e=>update(k,e.target.checked));$('resetBtn').onclick=()=>{cfg={...defaults};apply();syncControls();localStorage.removeItem('mihrab-customization');showToast('تمت إعادة الإعدادات الافتراضية')};
-function requestGPS(){if(!navigator.geolocation){$('statusText').textContent='المتصفح لا يدعم GPS';return} $('statusText').textContent='بانتظار إذن الوصول للموقع…';navigator.geolocation.getCurrentPosition(pos=>{coords={lat:pos.coords.latitude,lon:pos.coords.longitude};localStorage.setItem('mihrab-location',JSON.stringify(coords));$('latInput').value=coords.lat.toFixed(6);$('lonInput').value=coords.lon.toFixed(6);$('locationLabel').textContent='تم تحديد موقعك';calculate()},err=>{$('statusText').textContent=err.code===1?'تم رفض إذن الموقع — اسمح بالوصول من إعدادات المتصفح':err.code===2?'تعذر تحديد الموقع الحالي':'انتهت مهلة تحديد الموقع';if(coords)calculate()}, {enableHighAccuracy:true,timeout:15000,maximumAge:300000})}
-$('gpsBtn').onclick=requestGPS;$('manualLocation').onclick=()=>{const lat=Number($('latInput').value),lon=Number($('lonInput').value);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){showToast('أدخل إحداثيات صحيحة');return}coords={lat,lon};localStorage.setItem('mihrab-location',JSON.stringify(coords));calculate()};
-function getParams(){let p;switch(cfg.calcMethod){case'mwl':p=adhan.CalculationMethod.MuslimWorldLeague();break;case'egypt':p=adhan.CalculationMethod.Egyptian();break;case'umm':p=adhan.CalculationMethod.UmmAlQura();break;case'karachi':p=adhan.CalculationMethod.Karachi();break;case'isna':p=adhan.CalculationMethod.NorthAmerica();break;case'singapore':p=adhan.CalculationMethod.Singapore();break;case'turkey':p=adhan.CalculationMethod.Turkey();break;default:p=adhan.CalculationMethod.Other();p.fajrAngle=18;p.ishaAngle=18;p.method='Bahrain approximation'}p.madhab=cfg.madhab==='hanafi'?adhan.Madhab.Hanafi:adhan.Madhab.Shafi;return p}
-const prayerKeys=['fajr','sunrise','dhuhr','asr','maghrib','isha'],prayerNames=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];function formatTime(d){return new Intl.DateTimeFormat('ar-BH',{hour:'2-digit',minute:'2-digit',hour12:true}).format(d)}function calculate(){if(!window.adhan){$('statusText').textContent='مكتبة Adhan لم تُحمّل. اتصل بالإنترنت أول مرة ثم أعد فتح الصفحة.';return}if(!coords){$('statusText').textContent='فعّل GPS أو أدخل الإحداثيات لحساب المواقيت';return}try{const now=new Date(),times=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),now,getParams());if(!times.isValid)throw new Error('الموقع أو التاريخ غير صالح');prayerDates=prayerKeys.map(k=>times[k]);document.querySelectorAll('.prayer').forEach((el,i)=>{el.querySelector('.pname').textContent=prayerNames[i];el.querySelector('.ptime').textContent=formatTime(prayerDates[i])});$('locationLabel').textContent=`${coords.lat.toFixed(2)}, ${coords.lon.toFixed(2)}`;$('statusText').textContent='تم حساب المواقيت محليًا — لا حاجة إلى API Key';$('methodNote').textContent=cfg.calcMethod==='bahrain'?'إعداد 18° / 18° تقريبي للبحرين، وليس روزنامة الزبارة الرسمية':'الحساب بواسطة Adhan — '+$('calcMethod').selectedOptions[0].text;updatePrayerHighlight()}catch(e){$('statusText').textContent='تعذر حساب المواقيت: '+e.message}}
-function updatePrayerHighlight(){if(!prayerDates)return;const now=new Date();let nextIndex=prayerDates.findIndex((d,i)=>i!==1&&d>now);if(nextIndex<0){$('nextName').textContent='الفجر';const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);const t=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),tomorrow,getParams());prayerDates[0]=t.fajr;nextIndex=0}else $('nextName').textContent=prayerNames[nextIndex];document.querySelectorAll('.prayer').forEach((el,i)=>el.classList.toggle('active',i===nextIndex));let target=prayerDates[nextIndex];if(nextIndex===0&&target<=now){const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);target=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),tomorrow,getParams()).fajr}const diff=Math.max(0,Math.floor((target-now)/1000));$('countdown').textContent=[Math.floor(diff/3600),Math.floor(diff%3600/60),diff%60].map(x=>String(x).padStart(2,'0')).join(':')}
-function tick(){const now=new Date();$('clock').textContent=now.toLocaleTimeString('en-GB',{hour12:false,hour:'2-digit',minute:'2-digit',...(cfg.showSeconds?{second:'2-digit'}:{})});$('weekday').textContent=now.toLocaleDateString('ar-BH',{weekday:'long'});$('date').textContent=now.toLocaleDateString('ar-BH',{year:'numeric',month:'long',day:'numeric'})+(cfg.showHijri?' • '+new Intl.DateTimeFormat('ar-BH-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now):'');if(prayerDates)updatePrayerHighlight()}
-function testTone(){if(!cfg.soundOn){showToast('فعّل صوت التنبيه أولاً');return}try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),gain=ctx.createGain();gain.connect(ctx.destination);gain.gain.value=cfg.volume/100*.12;[660,880].forEach((f,i)=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;o.connect(gain);o.start(ctx.currentTime+i*.38);o.stop(ctx.currentTime+i*.38+.28)});showToast('تم تشغيل النغمة التجريبية')}catch(e){showToast('الصوت غير مدعوم في هذا المتصفح')}}$('testSound').onclick=testTone;
-load();tick();if(coords){$('latInput').value=coords.lat;$('lonInput').value=coords.lon;calculate()}else requestGPS();setInterval(tick,1000);setInterval(()=>{if(coords)calculate()},60000);
-</script></body></html>
+const $=id=>document.getElementById(id),root=document.documentElement;
+const defaults={theme:'dark',accent:'#c9a96e',opacity:78,blur:22,radius:23,shadows:true,fontFamily:"'Cairo',sans-serif",fontSize:16,fontWeight:600,motionOn:true,motionLevel:1,cardMotion:true,buttonMotion:true,clockPulse:false,showHijri:true,showSeconds:true,showNext:true,showPrayers:true,clockStyle:'digital',autoSave:true,calcMethod:'bahrain',madhab:'shafi',soundOn:true,volume:35};
+let cfg={...defaults},coords=null,prayerDates=null;
+
+const themes={
+dark:{bg:'#101c22',surface:'rgba(25,42,49,.67)',surface2:'rgba(32,52,60,.57)',text:'#f4f0e8',muted:'#a8b5b7'},
+midnight:{bg:'#090e19',surface:'rgba(20,29,45,.7)',surface2:'rgba(28,41,64,.6)',text:'#f0f3fb',muted:'#a4afc4'},
+emerald:{bg:'#0d1c19',surface:'rgba(23,43,37,.7)',surface2:'rgba(32,58,49,.6)',text:'#eef5ed',muted:'#a5b9aa'},
+sand:{bg:'#28231c',surface:'rgba(57,49,38,.74)',surface2:'rgba(73,64,49,.62)',text:'#f5ead8',muted:'#c4b69f'},
+light:{bg:'#edf0ed',surface:'rgba(255,255,255,.78)',surface2:'rgba(226,232,227,.7)',text:'#1b2924',muted:'#68766e'}
+};
+
+function apply(){
+const t=themes[cfg.theme]||themes.dark;
+Object.entries(t).forEach(([k,v])=>root.style.setProperty('--'+k,v));
+root.style.setProperty('--accent',cfg.accent);
+root.style.setProperty('--radius',cfg.radius+'px');
+root.style.setProperty('--font',cfg.fontFamily);
+root.style.setProperty('--fontSize',cfg.fontSize+'px');
+root.style.setProperty('--weight',cfg.fontWeight);
+root.style.setProperty('--cardOpacity',cfg.opacity/100);
+root.style.setProperty('--blur',cfg.blur+'px');
+root.style.setProperty('--shadow',cfg.shadows?'0 18px 55px rgba(0,0,0,.28)':'none');
+root.style.setProperty('--motion',cfg.motionLevel);
+document.body.classList.toggle('no-motion',!cfg.motionOn||cfg.motionLevel===0);
+$('nextPanel').classList.toggle('hidden',!cfg.showNext);
+$('prayers').classList.toggle('hidden',!cfg.showPrayers);
+$('clock').style.fontSize=cfg.clockStyle==='compact'?'clamp(34px,5vw,56px)':'';
+$('clock').style.animation=cfg.clockPulse&&cfg.motionOn?'pulse 3s ease-in-out infinite':'none';
+$('clock').style.fontVariantNumeric=cfg.showSeconds?'tabular-nums':'normal';
+}
+
+function save(){
+if(cfg.autoSave){
+localStorage.setItem('mihrab-customization',JSON.stringify(cfg));
+showToast('تم حفظ التخصيص على جهازك');
+}
+}
+
+function showToast(msg){
+$('toast').textContent=msg;
+$('toast').classList.add('show');
+setTimeout(()=>$('toast').classList.remove('show'),1800);
+}
+
+function syncControls(){
+const map={opacity:'opacity',blur:'blur',radius:'radius',fontSize:'fontSize',motionLevel:'motionLevel',fontFamily:'fontFamily',customAccent:'accent',calcMethod:'calcMethod',madhab:'madhab',volume:'volume'};
+Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=cfg[k]});
+['shadows','motionOn','cardMotion','buttonMotion','clockPulse','showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'].forEach(k=>$(k).checked=cfg[k]);
+$('opacityOut').textContent=cfg.opacity+'%';
+$('blurOut').textContent=cfg.blur+'px';
+$('radiusOut').textContent=cfg.radius+'px';
+$('fontSizeOut').textContent=cfg.fontSize+'px';
+$('motionOut').textContent=['إيقاف','خفيفة','متوسطة','قوية'][cfg.motionLevel];
+$('volumeOut').textContent=cfg.volume+'%';
+document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===cfg.theme));
+document.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('selected',b.dataset.color.toLowerCase()===cfg.accent.toLowerCase()));
+document.querySelectorAll('[data-weight]').forEach(b=>b.classList.toggle('selected',+b.dataset.weight===cfg.fontWeight));
+document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('selected',b.dataset.style===cfg.clockStyle));
+}
+
+function update(k,v){
+cfg[k]=v;
+apply();
+syncControls();
+save();
+}
+
+function load(){
+try{
+const x=JSON.parse(localStorage.getItem('mihrab-customization'));
+if(x)cfg={...defaults,...x};
+const p=JSON.parse(localStorage.getItem('mihrab-location'));
+if(p){
+coords=p;
+$('latInput').value=p.lat;
+$('lonInput').value=p.lon;
+}
+}catch(e){}
+apply();
+syncControls();
+}
+
+$('menuBtn').onclick=()=>$('menuPop').classList.toggle('open');
+$('openSettings').onclick=()=>{$('menuPop').classList.remove('open');$('drawer').classList.add('open')};
+$('closeBtn').onclick=()=>$('drawer').classList.remove('open');
+$('doneBtn').onclick=()=>{$('drawer').classList.remove('open');save()};
+$('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').classList.remove('open')};
+$('aboutBtn').onclick=()=>{$('menuPop').classList.remove('open');$('aboutDrawer').classList.add('open')};
+$('aboutClose').onclick=()=>$('aboutDrawer').classList.remove('open');
+$('locateMenu').onclick=()=>{$('menuPop').classList.remove('open');requestGPS()};
+$('aboutDrawer').onclick=e=>{if(e.target===$('aboutDrawer'))$('aboutDrawer').classList.remove('open')};
+document.addEventListener('click',e=>{if(!$('menuPop').contains(e.target)&&e.target!==$('menuBtn'))$('menuPop').classList.remove('open')});
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab));
+});
+
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>update('theme',b.dataset.theme));
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>update('accent',b.dataset.color));
+$('customAccent').oninput=e=>update('accent',e.target.value);
+
+[['opacity','opacity'],['blur','blur'],['radius','radius'],['fontSize','fontSize'],['motionLevel','motionLevel'],['volume','volume']].forEach(([id,k])=>$(id).oninput=e=>update(k,+e.target.value));
+
+$('fontFamily').onchange=e=>update('fontFamily',e.target.value);
+$('calcMethod').onchange=e=>{update('calcMethod',e.target.value);if(coords)calculate()};
+$('madhab').onchange=e=>{update('madhab',e.target.value);if(coords)calculate()};
+
+document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>update('fontWeight',+b.dataset.weight));
+document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>update('clockStyle',b.dataset.style));
+['shadows','motionOn','cardMotion','buttonMotion','clockPulse','showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'].forEach(k=>$(k).onchange=e=>update(k,e.target.checked));
+
+$('resetBtn').onclick=()=>{
+cfg={...defaults};
+apply();
+syncControls();
+localStorage.removeItem('mihrab-customization');
+showToast('تمت إعادة الإعدادات الافتراضية');
+};
+
+/* GPS: Capacitor Android Native + Web fallback */
+async function requestGPS(){
+
+$('statusText').textContent='جارٍ طلب إذن الوصول إلى موقعك…';
+
+const success=position=>{
+coords={
+lat:position.coords.latitude,
+lon:position.coords.longitude
+};
+
+localStorage.setItem('mihrab-location',JSON.stringify(coords));
+
+$('latInput').value=coords.lat.toFixed(6);
+$('lonInput').value=coords.lon.toFixed(6);
+$('locationLabel').textContent='تم تحديد موقعك';
+
+calculate();
+};
+
+const failure=error=>{
+const code=error?.code;
+
+$('statusText').textContent=
+code===1
+?'تم رفض إذن الموقع — اسمح للتطبيق بالوصول إلى الموقع من إعدادات Android'
+:code===2
+?'تعذر تحديد الموقع — تأكد من تشغيل GPS'
+:'انتهت مهلة تحديد الموقع — حاول مرة أخرى';
+
+if(coords)calculate();
+};
+
+try{
+
+const geo=window.MihrabGeo?.Geolocation;
+
+if(window.MihrabGeo?.isNative&&geo){
+
+let permission=await geo.checkPermissions();
+
+if(
+permission.location!=='granted'&&
+permission.coarseLocation!=='granted'
+){
+permission=await geo.requestPermissions();
+}
+
+if(
+permission.location!=='granted'&&
+permission.coarseLocation!=='granted'
+){
+failure({code:1});
+return;
+}
+
+const position=await geo.getCurrentPosition({
+enableHighAccuracy:true,
+timeout:30000,
+maximumAge:300000
+});
+
+success(position);
+return;
+}
+
+if(!navigator.geolocation){
+$('statusText').textContent='خدمة تحديد الموقع غير مدعومة';
+return;
+}
+
+navigator.geolocation.getCurrentPosition(
+success,
+failure,
+{
+enableHighAccuracy:true,
+timeout:30000,
+maximumAge:300000
+}
+);
+
+}catch(error){
+failure(error);
+}
+}
+
+$('gpsBtn').onclick=requestGPS;
+
+$('manualLocation').onclick=()=>{
+const lat=Number($('latInput').value),lon=Number($('lonInput').value);
+if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){
+showToast('أدخل إحداثيات صحيحة');
+return;
+}
+coords={lat,lon};
+localStorage.setItem('mihrab-location',JSON.stringify(coords));
+calculate();
+};
+
+function getParams(){
+let p;
+switch(cfg.calcMethod){
+case'mwl':p=adhan.CalculationMethod.MuslimWorldLeague();break;
+case'egypt':p=adhan.CalculationMethod.Egyptian();break;
+case'umm':p=adhan.CalculationMethod.UmmAlQura();break;
+case'karachi':p=adhan.CalculationMethod.Karachi();break;
+case'isna':p=adhan.CalculationMethod.NorthAmerica();break;
+case'singapore':p=adhan.CalculationMethod.Singapore();break;
+case'turkey':p=adhan.CalculationMethod.Turkey();break;
+default:
+p=adhan.CalculationMethod.Other();
+p.fajrAngle=18;
+p.ishaAngle=18;
+p.method='Bahrain approximation';
+}
+p.madhab=cfg.madhab==='hanafi'?adhan.Madhab.Hanafi:adhan.Madhab.Shafi;
+return p;
+}
+
+const prayerKeys=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+const prayerNames=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+
+function formatTime(d){
+return new Intl.DateTimeFormat('ar-BH',{hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
+}
+
+function calculate(){
+if(!window.adhan){
+$('statusText').textContent='مكتبة Adhan لم تُحمّل. اتصل بالإنترنت أول مرة ثم أعد فتح الصفحة.';
+return;
+}
+if(!coords){
+$('statusText').textContent='فعّل GPS أو أدخل الإحداثيات لحساب المواقيت';
+return;
+}
+try{
+const now=new Date();
+const times=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),now,getParams());
+if(!times.isValid)throw new Error('الموقع أو التاريخ غير صالح');
+
+prayerDates=prayerKeys.map(k=>times[k]);
+
+document.querySelectorAll('.prayer').forEach((el,i)=>{
+el.querySelector('.pname').textContent=prayerNames[i];
+el.querySelector('.ptime').textContent=formatTime(prayerDates[i]);
+});
+
+$('locationLabel').textContent=`${coords.lat.toFixed(2)}, ${coords.lon.toFixed(2)}`;
+$('statusText').textContent='تم حساب المواقيت محليًا — لا حاجة إلى API Key';
+$('methodNote').textContent=cfg.calcMethod==='bahrain'?'إعداد 18° / 18° تقريبي للبحرين، وليس روزنامة الزبارة الرسمية':'الحساب بواسطة Adhan — '+$('calcMethod').selectedOptions[0].text;
+updatePrayerHighlight();
+
+}catch(e){
+$('statusText').textContent='تعذر حساب المواقيت: '+e.message;
+}
+}
+
+function updatePrayerHighlight(){
+if(!prayerDates)return;
+const now=new Date();
+let nextIndex=prayerDates.findIndex((d,i)=>i!==1&&d>now);
+
+if(nextIndex<0){
+$('nextName').textContent='الفجر';
+const tomorrow=new Date(now);
+tomorrow.setDate(tomorrow.getDate()+1);
+const t=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),tomorrow,getParams());
+prayerDates[0]=t.fajr;
+nextIndex=0;
+}else{
+$('nextName').textContent=prayerNames[nextIndex];
+}
+
+document.querySelectorAll('.prayer').forEach((el,i)=>el.classList.toggle('active',i===nextIndex));
+
+let target=prayerDates[nextIndex];
+
+if(nextIndex===0&&target<=now){
+const tomorrow=new Date(now);
+tomorrow.setDate(tomorrow.getDate()+1);
+target=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),tomorrow,getParams()).fajr;
+}
+
+const diff=Math.max(0,Math.floor((target-now)/1000));
+
+$('countdown').textContent=[Math.floor(diff/3600),Math.floor(diff%3600/60),diff%60].map(x=>String(x).padStart(2,'0')).join(':');
+}
+
+function tick(){
+const now=new Date();
+$('clock').textContent=now.toLocaleTimeString('en-GB',{hour12:false,hour:'2-digit',minute:'2-digit',...(cfg.showSeconds?{second:'2-digit'}:{})});
+$('weekday').textContent=now.toLocaleDateString('ar-BH',{weekday:'long'});
+$('date').textContent=now.toLocaleDateString('ar-BH',{year:'numeric',month:'long',day:'numeric'})+(cfg.showHijri?' • '+new Intl.DateTimeFormat('ar-BH-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now):'');
+if(prayerDates)updatePrayerHighlight();
+}
+
+function testTone(){
+if(!cfg.soundOn){
+showToast('فعّل صوت التنبيه أولاً');
+return;
+}
+try{
+const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),gain=ctx.createGain();
+gain.connect(ctx.destination);
+gain.gain.value=cfg.volume/100*.12;
+[660,880].forEach((f,i)=>{
+const o=ctx.createOscillator();
+o.type='sine';
+o.frequency.value=f;
+o.connect(gain);
+o.start(ctx.currentTime+i*.38);
+o.stop(ctx.currentTime+i*.38+.28);
+});
+showToast('تم تشغيل النغمة التجريبية');
+}catch(e){
+showToast('الصوت غير مدعوم في هذا المتصفح');
+}
+}
+
+$('testSound').onclick=testTone;
+
+load();
+tick();
+
+if(coords){
+$('latInput').value=coords.lat;
+$('lonInput').value=coords.lon;
+calculate();
+}else{
+requestGPS();
+}
+
+setInterval(tick,1000);
+setInterval(()=>{if(coords)calculate()},60000);
+</script>
+</body>
+</html>
