@@ -589,8 +589,6 @@ return;
 try{
 const now=new Date();
 const times=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),now,getParams());
-if(!times.isValid)throw new Error('الموقع أو التاريخ غير صالح');
-
 prayerDates=prayerKeys.map(k=>times[k]);
 
 document.querySelectorAll('.prayer').forEach((el,i)=>{
