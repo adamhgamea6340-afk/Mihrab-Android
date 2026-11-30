@@ -122,7 +122,7 @@ button{cursor:pointer;color:inherit}
 </section>
 </div>
 
-<div class="section-title"><h2>مواقيت الصلاة</h2><span id="locationLabel">بانتظار تحديد الموقع</span></div>
+<div class="section-title"><h2>مواقيت الصلاة</h2><span id="locationLabel">البحرين</span></div>
 
 <div class="prayers" id="prayers">
 <div class="prayer"><div class="pname">الفجر</div><div class="ptime">--:--</div></div>
@@ -160,7 +160,7 @@ button{cursor:pointer;color:inherit}
 <section id="tab-prayer">
 <div class="group">
 <h3>الموقع الجغرافي</h3>
-<div class="hint" id="gpsHint">استخدم GPS لتحديد موقعك وحساب المواقيت محليًا دون مفتاح API.</div>
+<div class="hint" id="gpsHint">البحرين هي الموقع الافتراضي. يمكنك استخدام GPS لتحديد موقعك بدقة أكبر.</div>
 <button class="primary location-btn" id="gpsBtn">📍 تحديد موقعي عبر GPS</button>
 <div class="field"><div class="field-head"><span>خط العرض</span></div><input class="text-input" id="latInput" inputmode="decimal" placeholder="مثال: 26.2285"></div>
 <div class="field"><div class="field-head"><span>خط الطول</span></div><input class="text-input" id="lonInput" inputmode="decimal" placeholder="مثال: 50.5860"></div>
@@ -172,7 +172,7 @@ button{cursor:pointer;color:inherit}
 <div class="field">
 <div class="field-head"><span>طريقة الحساب</span></div>
 <select class="select" id="calcMethod">
-<option value="bahrain">إعداد البحرين المبدئي (18° / 18°)</option>
+<option value="bahrain">البحرين — إعداد فلكي تقريبي</option>
 <option value="mwl">رابطة العالم الإسلامي</option>
 <option value="egypt">الهيئة المصرية العامة للمساحة</option>
 <option value="umm">أم القرى</option>
@@ -189,7 +189,7 @@ button{cursor:pointer;color:inherit}
 <option value="hanafi">حنفي</option>
 </select>
 </div>
-<p class="hint">ملاحظة: إعداد البحرين هنا إعداد فلكي تقريبي عبر Adhan وليس نسخة مطابقة لروزنامة الزبارة الرسمية؛ مطابقة الروزنامة تحتاج بياناتها/معادلاتها الرسمية.</p>
+<p class="hint">إعداد البحرين يستخدم زاويتي 18° للفجر والعشاء وإحداثيات مرجعية. لا يُعد نسخة مطابقة لروزنامة الزبارة الرسمية.</p>
 </div>
 
 <div class="group">
@@ -320,7 +320,7 @@ button{cursor:pointer;color:inherit}
 <div class="group">
 <h3>مِحراب</h3>
 <p>رفيقك إلى الصلاة — مواقيت الصلاة تُحسب محليًا على جهازك باستخدام مكتبة Adhan مفتوحة المصدر من Batoul Apps.</p>
-<p class="hint">النسخة دي معاينة HTML. حساب البحرين المبدئي لا يساوي اعتماد روزنامة الزبارة الرسمية.</p>
+<p class="hint">إعداد البحرين تقريبي، ولا يمثل اعتمادًا رسميًا لروزنامة الزبارة.</p>
 <a href="https://github.com/adamhgamea6340-afk/Mihrab-Android" target="_blank" rel="noopener">مستودع المشروع على GitHub</a>
 </div>
 </div>
@@ -330,9 +330,24 @@ button{cursor:pointer;color:inherit}
 <script src="./vendor/geolocation.js"></script>
 
 <script>
-const $=id=>document.getElementById(id),root=document.documentElement;
-const defaults={theme:'dark',accent:'#c9a96e',opacity:78,blur:22,radius:23,shadows:true,fontFamily:"'Cairo',sans-serif",fontSize:16,fontWeight:600,motionOn:true,motionLevel:1,cardMotion:true,buttonMotion:true,clockPulse:false,showHijri:true,showSeconds:true,showNext:true,showPrayers:true,clockStyle:'digital',autoSave:true,calcMethod:'bahrain',madhab:'shafi',soundOn:true,volume:35};
-let cfg={...defaults},coords=null,prayerDates=null;
+'use strict';
+
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+
+const defaults={
+theme:'dark',accent:'#c9a96e',opacity:78,blur:22,radius:23,
+shadows:true,fontFamily:"'Cairo',sans-serif",fontSize:16,fontWeight:600,
+motionOn:true,motionLevel:1,cardMotion:true,buttonMotion:true,
+clockPulse:false,showHijri:true,showSeconds:true,showNext:true,
+showPrayers:true,clockStyle:'digital',autoSave:true,
+calcMethod:'bahrain',madhab:'shafi',soundOn:true,volume:35
+};
+
+let cfg={...defaults};
+let coords=null;
+let prayerDates=null;
+let calculationError=null;
 
 const themes={
 dark:{bg:'#101c22',surface:'rgba(25,42,49,.67)',surface2:'rgba(32,52,60,.57)',text:'#f4f0e8',muted:'#a8b5b7'},
@@ -341,6 +356,15 @@ emerald:{bg:'#0d1c19',surface:'rgba(23,43,37,.7)',surface2:'rgba(32,58,49,.6)',t
 sand:{bg:'#28231c',surface:'rgba(57,49,38,.74)',surface2:'rgba(73,64,49,.62)',text:'#f5ead8',muted:'#c4b69f'},
 light:{bg:'#edf0ed',surface:'rgba(255,255,255,.78)',surface2:'rgba(226,232,227,.7)',text:'#1b2924',muted:'#68766e'}
 };
+
+/* إحداثيات مرجعية تقريبية للبحرين */
+const ZUBARA_EAST=new adhan.Coordinates(26.27,50.68);
+const ZUBARA_WEST=new adhan.Coordinates(26.22,50.44);
+
+const prayerKeys=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+const prayerNames=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+const prayerOnlyIndexes=[0,2,3,4,5];
+const prayerOnlyNames=['الفجر','الظهر','العصر','المغرب','العشاء'];
 
 function apply(){
 const t=themes[cfg.theme]||themes.dark;
@@ -359,13 +383,15 @@ $('nextPanel').classList.toggle('hidden',!cfg.showNext);
 $('prayers').classList.toggle('hidden',!cfg.showPrayers);
 $('clock').style.fontSize=cfg.clockStyle==='compact'?'clamp(34px,5vw,56px)':'';
 $('clock').style.animation=cfg.clockPulse&&cfg.motionOn?'pulse 3s ease-in-out infinite':'none';
-$('clock').style.fontVariantNumeric=cfg.showSeconds?'tabular-nums':'normal';
+$('clock').style.fontVariantNumeric='tabular-nums';
 }
 
 function save(){
-if(cfg.autoSave){
+if(!cfg.autoSave)return;
+try{
 localStorage.setItem('mihrab-customization',JSON.stringify(cfg));
-showToast('تم حفظ التخصيص على جهازك');
+}catch(e){
+console.warn('تعذر حفظ الإعدادات',e);
 }
 }
 
@@ -376,15 +402,28 @@ setTimeout(()=>$('toast').classList.remove('show'),1800);
 }
 
 function syncControls(){
-const map={opacity:'opacity',blur:'blur',radius:'radius',fontSize:'fontSize',motionLevel:'motionLevel',fontFamily:'fontFamily',customAccent:'accent',calcMethod:'calcMethod',madhab:'madhab',volume:'volume'};
-Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=cfg[k]});
-['shadows','motionOn','cardMotion','buttonMotion','clockPulse','showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'].forEach(k=>$(k).checked=cfg[k]);
+const map={
+opacity:'opacity',blur:'blur',radius:'radius',fontSize:'fontSize',
+motionLevel:'motionLevel',fontFamily:'fontFamily',
+customAccent:'accent',calcMethod:'calcMethod',madhab:'madhab',volume:'volume'
+};
+
+Object.entries(map).forEach(([id,k])=>{
+if($(id))$(id).value=cfg[k];
+});
+
+[
+'shadows','motionOn','cardMotion','buttonMotion','clockPulse',
+'showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'
+].forEach(k=>$(k).checked=!!cfg[k]);
+
 $('opacityOut').textContent=cfg.opacity+'%';
 $('blurOut').textContent=cfg.blur+'px';
 $('radiusOut').textContent=cfg.radius+'px';
 $('fontSizeOut').textContent=cfg.fontSize+'px';
-$('motionOut').textContent=['إيقاف','خفيفة','متوسطة','قوية'][cfg.motionLevel];
+$('motionOut').textContent=['إيقاف','خفيفة','متوسطة','قوية'][cfg.motionLevel]||'متوسطة';
 $('volumeOut').textContent=cfg.volume+'%';
+
 document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('selected',b.dataset.theme===cfg.theme));
 document.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('selected',b.dataset.color.toLowerCase()===cfg.accent.toLowerCase()));
 document.querySelectorAll('[data-weight]').forEach(b=>b.classList.toggle('selected',+b.dataset.weight===cfg.fontWeight));
@@ -396,78 +435,131 @@ cfg[k]=v;
 apply();
 syncControls();
 save();
+
+if(k==='calcMethod'||k==='madhab'){
+calculate();
+}
 }
 
 function load(){
 try{
-const x=JSON.parse(localStorage.getItem('mihrab-customization'));
-if(x)cfg={...defaults,...x};
-const p=JSON.parse(localStorage.getItem('mihrab-location'));
-if(p){
-coords=p;
-$('latInput').value=p.lat;
-$('lonInput').value=p.lon;
+const saved=JSON.parse(localStorage.getItem('mihrab-customization'));
+if(saved&&typeof saved==='object')cfg={...defaults,...saved};
+
+const savedLocation=JSON.parse(localStorage.getItem('mihrab-location'));
+if(savedLocation&&Number.isFinite(+savedLocation.lat)&&Number.isFinite(+savedLocation.lon)){
+coords={lat:+savedLocation.lat,lon:+savedLocation.lon};
+$('latInput').value=coords.lat;
+$('lonInput').value=coords.lon;
 }
-}catch(e){}
+}catch(e){
+console.warn('تعذر تحميل الإعدادات المحفوظة',e);
+}
 apply();
 syncControls();
 }
 
 $('menuBtn').onclick=()=>$('menuPop').classList.toggle('open');
-$('openSettings').onclick=()=>{$('menuPop').classList.remove('open');$('drawer').classList.add('open')};
+$('openSettings').onclick=()=>{
+$('menuPop').classList.remove('open');
+$('drawer').classList.add('open');
+};
 $('closeBtn').onclick=()=>$('drawer').classList.remove('open');
-$('doneBtn').onclick=()=>{$('drawer').classList.remove('open');save()};
-$('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').classList.remove('open')};
-$('aboutBtn').onclick=()=>{$('menuPop').classList.remove('open');$('aboutDrawer').classList.add('open')};
+$('doneBtn').onclick=()=>{
+$('drawer').classList.remove('open');
+save();
+showToast('تم تطبيق الإعدادات');
+};
+$('drawer').onclick=e=>{
+if(e.target===$('drawer'))$('drawer').classList.remove('open');
+};
+$('aboutBtn').onclick=()=>{
+$('menuPop').classList.remove('open');
+$('aboutDrawer').classList.add('open');
+};
 $('aboutClose').onclick=()=>$('aboutDrawer').classList.remove('open');
-$('locateMenu').onclick=()=>{$('menuPop').classList.remove('open');requestGPS()};
-$('aboutDrawer').onclick=e=>{if(e.target===$('aboutDrawer'))$('aboutDrawer').classList.remove('open')};
-document.addEventListener('click',e=>{if(!$('menuPop').contains(e.target)&&e.target!==$('menuBtn'))$('menuPop').classList.remove('open')});
+$('locateMenu').onclick=()=>{
+$('menuPop').classList.remove('open');
+requestGPS();
+};
+$('aboutDrawer').onclick=e=>{
+if(e.target===$('aboutDrawer'))$('aboutDrawer').classList.remove('open');
+};
+
+document.addEventListener('click',e=>{
+if(!$('menuPop').contains(e.target)&&e.target!==$('menuBtn')){
+$('menuPop').classList.remove('open');
+}
+});
 
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
-document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab));
+document.querySelectorAll('[id^="tab-"]').forEach(x=>{
+x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab);
+});
 });
 
 document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>update('theme',b.dataset.theme));
 document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>update('accent',b.dataset.color));
 $('customAccent').oninput=e=>update('accent',e.target.value);
 
-[['opacity','opacity'],['blur','blur'],['radius','radius'],['fontSize','fontSize'],['motionLevel','motionLevel'],['volume','volume']].forEach(([id,k])=>$(id).oninput=e=>update(k,+e.target.value));
+[
+['opacity','opacity'],['blur','blur'],['radius','radius'],
+['fontSize','fontSize'],['motionLevel','motionLevel'],['volume','volume']
+].forEach(([id,k])=>{
+$(id).oninput=e=>update(k,+e.target.value);
+});
 
 $('fontFamily').onchange=e=>update('fontFamily',e.target.value);
-$('calcMethod').onchange=e=>{update('calcMethod',e.target.value);if(coords)calculate()};
-$('madhab').onchange=e=>{update('madhab',e.target.value);if(coords)calculate()};
+$('calcMethod').onchange=e=>update('calcMethod',e.target.value);
+$('madhab').onchange=e=>update('madhab',e.target.value);
 
 document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>update('fontWeight',+b.dataset.weight));
 document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>update('clockStyle',b.dataset.style));
-['shadows','motionOn','cardMotion','buttonMotion','clockPulse','showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'].forEach(k=>$(k).onchange=e=>update(k,e.target.checked));
+
+[
+'shadows','motionOn','cardMotion','buttonMotion','clockPulse',
+'showHijri','showSeconds','showNext','showPrayers','autoSave','soundOn'
+].forEach(k=>{
+$(k).onchange=e=>{
+cfg[k]=e.target.checked;
+apply();
+syncControls();
+save();
+};
+});
 
 $('resetBtn').onclick=()=>{
 cfg={...defaults};
 apply();
 syncControls();
 localStorage.removeItem('mihrab-customization');
+calculate();
 showToast('تمت إعادة الإعدادات الافتراضية');
 };
 
-/* GPS: Capacitor Android Native + Web fallback */
+/* GPS: Capacitor Native + Browser fallback */
 async function requestGPS(){
-
 $('statusText').textContent='جارٍ طلب إذن الوصول إلى موقعك…';
 
 const success=position=>{
-coords={
-lat:position.coords.latitude,
-lon:position.coords.longitude
-};
+const lat=Number(position.coords.latitude);
+const lon=Number(position.coords.longitude);
 
+if(!Number.isFinite(lat)||!Number.isFinite(lon)){
+$('statusText').textContent='الموقع المستلم غير صالح';
+return;
+}
+
+coords={lat,lon};
+
+try{
 localStorage.setItem('mihrab-location',JSON.stringify(coords));
+}catch(e){}
 
-$('latInput').value=coords.lat.toFixed(6);
-$('lonInput').value=coords.lon.toFixed(6);
-$('locationLabel').textContent='تم تحديد موقعك';
-
+$('latInput').value=lat.toFixed(6);
+$('lonInput').value=lon.toFixed(6);
+$('locationLabel').textContent='موقعك الحالي';
 calculate();
 };
 
@@ -476,33 +568,29 @@ const code=error?.code;
 
 $('statusText').textContent=
 code===1
-?'تم رفض إذن الموقع — اسمح للتطبيق بالوصول إلى الموقع من إعدادات Android'
+?'تم رفض إذن الموقع — اسمح للتطبيق بالوصول للموقع من إعدادات Android'
 :code===2
 ?'تعذر تحديد الموقع — تأكد من تشغيل GPS'
 :'انتهت مهلة تحديد الموقع — حاول مرة أخرى';
 
-if(coords)calculate();
+if(cfg.calcMethod==='bahrain'){
+calculate();
+}else if(coords){
+calculate();
+}
 };
 
 try{
-
 const geo=window.MihrabGeo?.Geolocation;
 
 if(window.MihrabGeo?.isNative&&geo){
-
 let permission=await geo.checkPermissions();
 
-if(
-permission.location!=='granted'&&
-permission.coarseLocation!=='granted'
-){
+if(permission.location!=='granted'&&permission.coarseLocation!=='granted'){
 permission=await geo.requestPermissions();
 }
 
-if(
-permission.location!=='granted'&&
-permission.coarseLocation!=='granted'
-){
+if(permission.location!=='granted'&&permission.coarseLocation!=='granted'){
 failure({code:1});
 return;
 }
@@ -518,162 +606,331 @@ return;
 }
 
 if(!navigator.geolocation){
-$('statusText').textContent='خدمة تحديد الموقع غير مدعومة';
+$('statusText').textContent='خدمة تحديد الموقع غير مدعومة في هذا الجهاز';
 return;
 }
 
 navigator.geolocation.getCurrentPosition(
 success,
 failure,
-{
-enableHighAccuracy:true,
-timeout:30000,
-maximumAge:300000
-}
+{enableHighAccuracy:true,timeout:30000,maximumAge:300000}
 );
 
 }catch(error){
+console.error(error);
 failure(error);
 }
 }
 
 $('gpsBtn').onclick=requestGPS;
 
+/* استخدام إحداثيات يدوية */
 $('manualLocation').onclick=()=>{
-const lat=Number($('latInput').value),lon=Number($('lonInput').value);
+const lat=Number($('latInput').value);
+const lon=Number($('lonInput').value);
+
 if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){
 showToast('أدخل إحداثيات صحيحة');
 return;
 }
+
 coords={lat,lon};
+
+try{
 localStorage.setItem('mihrab-location',JSON.stringify(coords));
+}catch(e){}
+
+if(cfg.calcMethod==='bahrain'){
+showToast('تم حفظ الموقع، لكن إعداد البحرين يستخدم الإحداثيات المرجعية');
+}else{
+showToast('تم حفظ الإحداثيات');
+}
+
 calculate();
 };
 
+/* إعدادات طرق الحساب */
 function getParams(){
 let p;
+
 switch(cfg.calcMethod){
-case'mwl':p=adhan.CalculationMethod.MuslimWorldLeague();break;
-case'egypt':p=adhan.CalculationMethod.Egyptian();break;
-case'umm':p=adhan.CalculationMethod.UmmAlQura();break;
-case'karachi':p=adhan.CalculationMethod.Karachi();break;
-case'isna':p=adhan.CalculationMethod.NorthAmerica();break;
-case'singapore':p=adhan.CalculationMethod.Singapore();break;
-case'turkey':p=adhan.CalculationMethod.Turkey();break;
+case'mwl':
+p=adhan.CalculationMethod.MuslimWorldLeague();
+break;
+case'egypt':
+p=adhan.CalculationMethod.Egyptian();
+break;
+case'umm':
+p=adhan.CalculationMethod.UmmAlQura();
+break;
+case'karachi':
+p=adhan.CalculationMethod.Karachi();
+break;
+case'isna':
+p=adhan.CalculationMethod.NorthAmerica();
+break;
+case'singapore':
+p=adhan.CalculationMethod.Singapore();
+break;
+case'turkey':
+p=adhan.CalculationMethod.Turkey();
+break;
 default:
 p=adhan.CalculationMethod.Other();
 p.fajrAngle=18;
 p.ishaAngle=18;
-p.method='Bahrain approximation';
+break;
 }
+
 p.madhab=cfg.madhab==='hanafi'?adhan.Madhab.Hanafi:adhan.Madhab.Shafi;
 return p;
 }
 
-const prayerKeys=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
-const prayerNames=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
-
-function formatTime(d){
-return new Intl.DateTimeFormat('ar-BH',{hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
+/* اختيار الإحداثيات المستخدمة */
+function getPrayerCoordinates(){
+if(cfg.calcMethod==='bahrain'){
+return{
+east:ZUBARA_EAST,
+west:ZUBARA_WEST
+};
 }
 
+if(!coords)return null;
+
+const userLocation=new adhan.Coordinates(coords.lat,coords.lon);
+
+return{
+east:userLocation,
+west:userLocation
+};
+}
+
+/* إعداد البحرين التقريبي */
+function getBahrainParams(){
+const p=adhan.CalculationMethod.Other();
+p.fajrAngle=18;
+p.ishaAngle=18;
+p.madhab=cfg.madhab==='hanafi'?adhan.Madhab.Hanafi:adhan.Madhab.Shafi;
+return p;
+}
+
+/* حساب مواقيت يوم محدد */
+function getTimesForDate(date){
+const locations=getPrayerCoordinates();
+if(!locations)return null;
+
+if(cfg.calcMethod==='bahrain'){
+const params=getBahrainParams();
+
+const eastTimes=new adhan.PrayerTimes(locations.east,date,params);
+const westTimes=new adhan.PrayerTimes(locations.west,date,params);
+
+return{
+fajr:eastTimes.fajr,
+sunrise:eastTimes.sunrise,
+dhuhr:westTimes.dhuhr,
+asr:westTimes.asr,
+maghrib:westTimes.maghrib,
+isha:westTimes.isha
+};
+}
+
+const times=new adhan.PrayerTimes(locations.west,date,getParams());
+
+return{
+fajr:times.fajr,
+sunrise:times.sunrise,
+dhuhr:times.dhuhr,
+asr:times.asr,
+maghrib:times.maghrib,
+isha:times.isha
+};
+}
+
+function formatTime(date){
+return new Intl.DateTimeFormat('ar-BH',{
+hour:'2-digit',
+minute:'2-digit',
+hour12:true
+}).format(date);
+}
+
+/* حساب وعرض مواقيت اليوم */
 function calculate(){
 if(!window.adhan){
-$('statusText').textContent='مكتبة Adhan لم تُحمّل. اتصل بالإنترنت أول مرة ثم أعد فتح الصفحة.';
+$('statusText').textContent='مكتبة Adhan لم تُحمّل. تأكد من وجود ملف vendor/adhan.umd.min.js';
 return;
 }
-if(!coords){
-$('statusText').textContent='فعّل GPS أو أدخل الإحداثيات لحساب المواقيت';
+
+if(cfg.calcMethod!=='bahrain'&&!coords){
+prayerDates=null;
+$('locationLabel').textContent='الموقع غير محدد';
+$('statusText').textContent='حدد موقعك عبر GPS أو أدخل الإحداثيات لحساب المواقيت';
 return;
 }
+
 try{
 const now=new Date();
-const times=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),now,getParams());
-prayerDates=prayerKeys.map(k=>times[k]);
+const times=getTimesForDate(now);
 
-document.querySelectorAll('.prayer').forEach((el,i)=>{
-el.querySelector('.pname').textContent=prayerNames[i];
-el.querySelector('.ptime').textContent=formatTime(prayerDates[i]);
+if(!times)throw new Error('تعذر الحصول على الإحداثيات');
+
+prayerDates=prayerKeys.map(key=>times[key]);
+
+if(prayerDates.some(date=>!(date instanceof Date)||Number.isNaN(date.getTime()))){
+throw new Error('نتيجة حساب المواقيت غير صالحة');
+}
+
+document.querySelectorAll('.prayer').forEach((el,index)=>{
+el.querySelector('.pname').textContent=prayerNames[index];
+el.querySelector('.ptime').textContent=formatTime(prayerDates[index]);
 });
 
-$('locationLabel').textContent=`${coords.lat.toFixed(2)}, ${coords.lon.toFixed(2)}`;
-$('statusText').textContent='تم حساب المواقيت محليًا — لا حاجة إلى API Key';
-$('methodNote').textContent=cfg.calcMethod==='bahrain'?'إعداد 18° / 18° تقريبي للبحرين، وليس روزنامة الزبارة الرسمية':'الحساب بواسطة Adhan — '+$('calcMethod').selectedOptions[0].text;
+if(cfg.calcMethod==='bahrain'){
+$('locationLabel').textContent='البحرين — إعداد افتراضي';
+$('statusText').textContent='تم حساب مواقيت البحرين محليًا';
+$('methodNote').textContent='حساب فلكي تقريبي للبحرين باستخدام Adhan';
+}else{
+$('locationLabel').textContent=`${coords.lat.toFixed(3)}, ${coords.lon.toFixed(3)}`;
+$('statusText').textContent='تم حساب المواقيت حسب موقعك';
+$('methodNote').textContent='الحساب بواسطة Adhan — '+$('calcMethod').selectedOptions[0].text;
+}
+
 updatePrayerHighlight();
 
-}catch(e){
-$('statusText').textContent='تعذر حساب المواقيت: '+e.message;
+}catch(error){
+console.error('Prayer calculation error:',error);
+$('statusText').textContent='تعذر حساب المواقيت: '+(error.message||'خطأ غير معروف');
 }
 }
 
+/* تحديد الصلاة القادمة والعد التنازلي */
 function updatePrayerHighlight(){
 if(!prayerDates)return;
-const now=new Date();
-let nextIndex=prayerDates.findIndex((d,i)=>i!==1&&d>now);
 
-if(nextIndex<0){
-$('nextName').textContent='الفجر';
+const now=new Date();
+let todayTimes=prayerDates;
+let nextIndex=-1;
+
+/* الشروق ليس من الصلوات الخمس */
+for(const index of prayerOnlyIndexes){
+if(todayTimes[index]>now){
+nextIndex=index;
+break;
+}
+}
+
+let target;
+
+if(nextIndex===-1){
 const tomorrow=new Date(now);
 tomorrow.setDate(tomorrow.getDate()+1);
-const t=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),tomorrow,getParams());
-prayerDates[0]=t.fajr;
+
+const tomorrowTimes=getTimesForDate(tomorrow);
+
+if(!tomorrowTimes){
+$('nextName').textContent='--';
+$('countdown').textContent='--:--:--';
+return;
+}
+
 nextIndex=0;
+target=tomorrowTimes.fajr;
+$('nextName').textContent='الفجر';
 }else{
+target=todayTimes[nextIndex];
 $('nextName').textContent=prayerNames[nextIndex];
 }
 
-document.querySelectorAll('.prayer').forEach((el,i)=>el.classList.toggle('active',i===nextIndex));
-
-let target=prayerDates[nextIndex];
-
-if(nextIndex===0&&target<=now){
-const tomorrow=new Date(now);
-tomorrow.setDate(tomorrow.getDate()+1);
-target=new adhan.PrayerTimes(new adhan.Coordinates(coords.lat,coords.lon),tomorrow,getParams()).fajr;
-}
+document.querySelectorAll('.prayer').forEach((el,index)=>{
+el.classList.toggle('active',index===nextIndex);
+});
 
 const diff=Math.max(0,Math.floor((target-now)/1000));
 
-$('countdown').textContent=[Math.floor(diff/3600),Math.floor(diff%3600/60),diff%60].map(x=>String(x).padStart(2,'0')).join(':');
+$('countdown').textContent=[
+Math.floor(diff/3600),
+Math.floor((diff%3600)/60),
+diff%60
+].map(value=>String(value).padStart(2,'0')).join(':');
 }
 
+/* الساعة والتاريخ */
 function tick(){
 const now=new Date();
-$('clock').textContent=now.toLocaleTimeString('en-GB',{hour12:false,hour:'2-digit',minute:'2-digit',...(cfg.showSeconds?{second:'2-digit'}:{})});
+
+$('clock').textContent=now.toLocaleTimeString('en-GB',{
+hour12:false,
+hour:'2-digit',
+minute:'2-digit',
+...(cfg.showSeconds?{second:'2-digit'}:{})
+});
+
 $('weekday').textContent=now.toLocaleDateString('ar-BH',{weekday:'long'});
-$('date').textContent=now.toLocaleDateString('ar-BH',{year:'numeric',month:'long',day:'numeric'})+(cfg.showHijri?' • '+new Intl.DateTimeFormat('ar-BH-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now):'');
+
+let dateText=now.toLocaleDateString('ar-BH',{
+year:'numeric',
+month:'long',
+day:'numeric'
+});
+
+if(cfg.showHijri){
+try{
+dateText+=' • '+new Intl.DateTimeFormat('ar-BH-u-ca-islamic',{
+day:'numeric',
+month:'long',
+year:'numeric'
+}).format(now);
+}catch(e){}
+}
+
+$('date').textContent=dateText;
+
 if(prayerDates)updatePrayerHighlight();
 }
 
+/* تجربة النغمة */
 function testTone(){
 if(!cfg.soundOn){
 showToast('فعّل صوت التنبيه أولاً');
 return;
 }
+
 try{
-const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),gain=ctx.createGain();
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+if(!AudioContextClass)throw new Error('AudioContext unavailable');
+
+const ctx=new AudioContextClass();
+const gain=ctx.createGain();
+
 gain.connect(ctx.destination);
 gain.gain.value=cfg.volume/100*.12;
-[660,880].forEach((f,i)=>{
-const o=ctx.createOscillator();
-o.type='sine';
-o.frequency.value=f;
-o.connect(gain);
-o.start(ctx.currentTime+i*.38);
-o.stop(ctx.currentTime+i*.38+.28);
+
+[660,880].forEach((frequency,index)=>{
+const oscillator=ctx.createOscillator();
+oscillator.type='sine';
+oscillator.frequency.value=frequency;
+oscillator.connect(gain);
+oscillator.start(ctx.currentTime+index*.38);
+oscillator.stop(ctx.currentTime+index*.38+.28);
 });
+
 showToast('تم تشغيل النغمة التجريبية');
-}catch(e){
+}catch(error){
 showToast('الصوت غير مدعوم في هذا المتصفح');
 }
 }
 
 $('testSound').onclick=testTone;
 
+/* بدء التطبيق */
 load();
 tick();
 
-if(coords){
+/* البحرين لا تحتاج GPS عند بدء التشغيل */
+if(cfg.calcMethod==='bahrain'){
+calculate();
+}else if(coords){
 $('latInput').value=coords.lat;
 $('lonInput').value=coords.lon;
 calculate();
@@ -682,7 +939,19 @@ requestGPS();
 }
 
 setInterval(tick,1000);
-setInterval(()=>{if(coords)calculate()},60000);
+
+/* تحديث المواقيت كل دقيقة */
+setInterval(()=>{
+calculate();
+},60000);
+
+/* تحديث الحساب عند عودة التطبيق من الخلفية */
+document.addEventListener('visibilitychange',()=>{
+if(!document.hidden){
+calculate();
+tick();
+}
+});
 </script>
 </body>
 </html>
